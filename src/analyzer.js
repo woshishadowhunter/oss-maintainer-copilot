@@ -1,10 +1,10 @@
 const CATEGORY_RULES = [
   ['possible-security', ['vulnerability', 'cve', 'token leak', 'secret leak', 'credential leak', 'exposed token', 'exposed secret', 'exploit']],
-  ['bug', ['bug', 'crash', 'exception', 'error', 'broken', 'fails', 'failure']],
+  ['bug', ['bug', 'crash', 'exception', 'error', 'broken', 'fails', 'failure', 'flaky', 'installation', 'install']],
   ['feature', ['feature', 'request', 'support', 'add ', 'enhancement']],
   ['docs', ['docs', 'documentation', 'readme', 'guide', 'typo', 'checklist', 'privacy']],
   ['question', ['question', 'how do', 'help', 'usage']],
-  ['maintenance', ['chore', 'refactor', 'dependency', 'ci', 'release']]
+  ['maintenance', ['chore', 'refactor', 'dependency', 'dependencies', 'ci', 'release', 'duplicate', 'dup']]
 ];
 
 const READINESS_ITEMS = {

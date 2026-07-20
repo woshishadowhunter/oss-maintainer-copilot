@@ -46,6 +46,42 @@ test('classifies issues from labels and title/body signals', () => {
     }).category,
     'docs'
   );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Close duplicate issue',
+      body: 'This is a duplicate of #42',
+      labels: []
+    }).category,
+    'maintenance'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Flaky test in CI suite',
+      body: 'The tests randomly timeout.',
+      labels: []
+    }).category,
+    'bug'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Upgrade dependencies',
+      body: 'Bump all package versions.',
+      labels: []
+    }).category,
+    'maintenance'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Installation fails on macOS',
+      body: 'npm install command fails with error code 1.',
+      labels: []
+    }).category,
+    'bug'
+  );
 });
 
 test('scores pull request risk from churn, sensitive paths, draft state, CI, and tests', () => {
