@@ -48,6 +48,122 @@ test('classifies issues from labels and title/body signals', () => {
   );
 });
 
+test('classifies duplicate issues', () => {
+  assert.equal(
+    classifyIssue({
+      title: 'Duplicate of issue #42',
+      body: 'This is a duplicate report.',
+      labels: []
+    }).category,
+    'duplicate'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Already exists in backlog',
+      body: 'This issue already exists.',
+      labels: [{ name: 'dup' }]
+    }).category,
+    'duplicate'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Repeated crash pattern',
+      body: 'Sporadic null pointer',
+      labels: []
+    }).category,
+    'duplicate'
+  );
+});
+
+test('classifies flaky / intermittent issues', () => {
+  assert.equal(
+    classifyIssue({
+      title: 'Flaky test in CI pipeline',
+      body: 'The auth test is flaky.',
+      labels: []
+    }).category,
+    'flaky'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Intermittent failure on Windows runner',
+      body: '',
+      labels: [{ name: 'bug' }]
+    }).category,
+    'flaky'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Unstable test suite',
+      body: 'Tests are unstable in integration.',
+      labels: []
+    }).category,
+    'flaky'
+  );
+});
+
+test('classifies dependency issues', () => {
+  assert.equal(
+    classifyIssue({
+      title: 'Outdated lodash dependency',
+      body: 'The lodash dependency has a CVE.',
+      labels: []
+    }).category,
+    'dependency'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Dependencies need update',
+      body: 'Our deps are outdated.',
+      labels: [{ name: 'maintenance' }]
+    }).category,
+    'dependency'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Pin transitive dependency versions',
+      body: '',
+      labels: []
+    }).category,
+    'dependency'
+  );
+});
+
+test('classifies installation / build issues', () => {
+  assert.equal(
+    classifyIssue({
+      title: 'Installation fails on macOS',
+      body: 'npm install fails with error.',
+      labels: []
+    }).category,
+    'installation'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Setup guide missing steps',
+      body: 'The setup process is unclear.',
+      labels: []
+    }).category,
+    'installation'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Build failure in CI',
+      body: 'compile error on Node 22.',
+      labels: [{ name: 'bug' }]
+    }).category,
+    'installation'
+  );
+});
+
 test('scores pull request risk from churn, sensitive paths, draft state, CI, and tests', () => {
   const risk = scorePullRequest({
     title: 'Update auth and CI',

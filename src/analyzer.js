@@ -4,7 +4,11 @@ const CATEGORY_RULES = [
   ['feature', ['feature', 'request', 'support', 'add ', 'enhancement']],
   ['docs', ['docs', 'documentation', 'readme', 'guide', 'typo', 'checklist', 'privacy']],
   ['question', ['question', 'how do', 'help', 'usage']],
-  ['maintenance', ['chore', 'refactor', 'dependency', 'ci', 'release']]
+  ['duplicate', ['duplicate', 'dup', 'already exists', 'repeated']],
+  ['flaky', ['flaky', 'intermittent', 'unstable test', 'sporadic']],
+  ['dependency', ['dependency', 'dependencies', 'deps', 'outdated']],
+  ['installation', ['install', 'installation', 'setup', 'build failure', 'compile']],
+  ['maintenance', ['chore', 'refactor', 'ci', 'release']]
 ];
 
 const READINESS_ITEMS = {
